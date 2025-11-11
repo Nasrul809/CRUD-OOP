@@ -31,10 +31,10 @@ public class FrameCategory extends javax.swing.JFrame {
     
      void autoID(){        
         ClassCategory catID = new ClassCategory();
-        ResultSet rsVar = catID.autoID();
+        ResultSet rs = catID.autoID();
         try {            
-            if (rsVar.next()) {
-                int id = rsVar.getInt("ID") + 1;
+            if (rs.next()) {
+                int id = rs.getInt("ID") + 1;
                 tCategoryID.setText(String.valueOf(id));
             } else {
                 tCategoryID.setText("1");

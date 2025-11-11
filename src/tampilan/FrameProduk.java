@@ -352,10 +352,10 @@ public class FrameProduk extends javax.swing.JFrame {
 
         categoryTambah.setCategoryName(cKategoriProduk.getSelectedItem().toString());
         try {
-            ResultSet rsVarCek = categoryTambah.konversi();
+            ResultSet rs = categoryTambah.konversi();
 
-            if (rsVarCek.next()) {
-                int id = rsVarCek.getInt("categoryId");
+            if (rs.next()) {
+                int id = rs.getInt("categoryId");
                 pdk.setProductCategory(id);
             }
         } catch (SQLException sQLException) {
@@ -369,18 +369,18 @@ public class FrameProduk extends javax.swing.JFrame {
     private void bUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bUbahActionPerformed
         // TODO add your handling code here:
         ClassProduct pdk = new ClassProduct();
-        ClassCategory catgoryTambah = new ClassCategory();
+        ClassCategory ctg = new ClassCategory();
 
         pdk.setProductId(Integer.parseInt(tIdproduk.getText()));
         pdk.setProductName(tnamaProduk.getText());
         pdk.setProductDescriptoin(tdeskprod.getText());
         pdk.setProductPrice(Integer.parseInt(tHarpro.getText()));
-        catgoryTambah.setCategoryName(cKategoriProduk.getSelectedItem().toString());
+        ctg.setCategoryName(cKategoriProduk.getSelectedItem().toString());
         try {
-            ResultSet rsVarCek = catgoryTambah.konversi();
+            ResultSet rs = ctg.konversi();
 
-            if (rsVarCek.next()) {
-                int id = rsVarCek.getInt("categoryId");
+            if (rs.next()) {
+                int id = rs.getInt("categoryId");
                 pdk.setProductCategory(id);
             }
         } catch (SQLException sQLException) {
